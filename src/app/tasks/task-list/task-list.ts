@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Task } from './task/task';
+import { TaskService } from '../task.service';
 
 @Component({
   imports: [Task],
@@ -9,7 +10,8 @@ import { Task } from './task/task';
 })
 export class TaskList {
   selectedFilter = signal<string>('all');
-  tasks = [];
+  taskService = inject(TaskService);
+  tasks = this.taskService.allTasks;
 
   onChangeTasksFilter(filter: string) {
     this.selectedFilter.set(filter);
