@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { TaskModel } from './task.model';
+import { TaskModel, TaskStatus } from './task.model';
 
 @Service()
 export class TaskService {
@@ -14,6 +14,14 @@ export class TaskService {
             status: 'OPEN'
         };
         this.tasks.update((oldTask) => [...oldTask, newTask]);
+    }
+
+    upadteTaskStatus(taskId: string, newStatus: TaskStatus) {
+        this.tasks.update((oldTask) =>
+            oldTask.map((task) =>
+                task.id === taskId ? { ...task, status: newStatus } : task
+            )
+        );
     }
 
 }

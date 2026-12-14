@@ -1,13 +1,17 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { TaskModel, TaskStatus } from '../../task.model';
+import { TaskService } from '../../task.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-task',
   styleUrl: './task.css',
   templateUrl: './task.html',
 })
 export class Task {
+
+  taskService = inject(TaskService);
 
   task = input.required<TaskModel>();
   taskStatus = computed(() => {
@@ -39,6 +43,8 @@ export class Task {
       default:
         break;
     }
+
+    this.taskService.upadteTaskStatus(taskId, newStatus);
   }
 
 }

@@ -10,7 +10,6 @@ import { TaskService } from '../task.service';
 })
 export class AddTask {
   private formEl = viewChild<ElementRef<HTMLFormElement>>('form');
-
   taskService = inject(TaskService);
 
   onAddTask(title: string, description: string) {
