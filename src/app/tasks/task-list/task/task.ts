@@ -1,5 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { TaskModel, TaskStatus } from '../../task.model';
+import { TASK_STATUS_OPTION, TaskModel, TaskStatus } from '../../task.model';
 import { TaskService } from '../../task.service';
 import { FormsModule } from '@angular/forms';
 
@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 export class Task {
 
   taskService = inject(TaskService);
+  taskStatusOptions = inject(TASK_STATUS_OPTION);
 
   task = input.required<TaskModel>();
   taskStatus = computed(() => {
