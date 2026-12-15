@@ -1,26 +1,37 @@
+import { InjectionToken, Provider } from "@angular/core";
+
 export type TaskStatus = 'OPEN' | 'IN_PROGRESS' | 'DONE';
 
-export const TaskStatusOprions: {
+type taskStatusOptions = {
   value: 'open' | 'in-progress' | 'done';
   taskStatus: TaskStatus;
   text: string;
-}[] = [
-    {
-      value: 'open',
-      taskStatus: 'OPEN',
-      text: 'Open'
-    },
-    {
-      value: 'in-progress',
-      taskStatus: 'IN_PROGRESS',
-      text: 'In-Progress'
-    },
-    {
-      value: 'done',
-      taskStatus: 'DONE',
-      text: 'Completed'
-    }
-  ];
+}[];
+
+export const TASK_STATUS_OPTION = new InjectionToken<taskStatusOptions>('task-status-option');
+
+export const TaskStatusOprions: taskStatusOptions = [
+  {
+    value: 'open',
+    taskStatus: 'OPEN',
+    text: 'Open'
+  },
+  {
+    value: 'in-progress',
+    taskStatus: 'IN_PROGRESS',
+    text: 'In-Progress'
+  },
+  {
+    value: 'done',
+    taskStatus: 'DONE',
+    text: 'Completed'
+  }
+];
+
+export const taskOptionsProvider: Provider = {
+  provide: TASK_STATUS_OPTION,
+  useValue: TaskStatusOprions
+}
 
 export interface TaskModel {
   id: string;

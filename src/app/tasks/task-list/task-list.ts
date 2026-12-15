@@ -1,16 +1,20 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Task } from './task/task';
 import { TaskService } from '../task.service';
+import { TASK_STATUS_OPTION, taskOptionsProvider } from '../task.model';
 
 @Component({
   imports: [Task],
   selector: 'app-task-list',
   styleUrl: './task-list.css',
   templateUrl: './task-list.html',
+  providers: [taskOptionsProvider]
 })
 export class TaskList {
   selectedFilter = signal<string>('all');
   taskService = inject(TaskService);
+  taskStatusOptions = inject(TASK_STATUS_OPTION);
+
   tasks = computed(() => {
     switch (this.selectedFilter()) {
       case 'open':
